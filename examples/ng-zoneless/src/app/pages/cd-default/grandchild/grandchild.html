@@ -1,0 +1,40 @@
+<div class="padding flex flex-column" [style.background]="changeBackground()">
+  <app-text type="h1">Grandchild Component</app-text>
+
+  <app-text type="ps">Render Counter: {{ renderCounter() }}</app-text>
+
+  <app-text type="ps">Counter (own): {{ counter }}</app-text>
+  <app-text type="ps">Counter (own sig): {{ counterSignal() }}</app-text>
+  <app-text type="ps">Counter (plain): {{ counterService.counter }}</app-text>
+  <app-text type="ps"
+  >Counter (obs): {{ counterService.counter$ | async }}</app-text
+  >
+  <app-text type="ps"
+  >Counter (sig): {{ counterService.counterSignal() }}</app-text
+  >
+
+  <app-grid mq1="6-6/*" class="margin-top">
+    <app-button
+      label="Increment (click)"
+      type="primary-s"
+      (click)="increment()"
+      (keydown)="increment()"
+      stretch
+    ></app-button>
+    <app-button #incBtn label="Increment" type="primary-s" stretch></app-button>
+
+    <app-button
+      label="Increment sig (click)"
+      type="primary-s"
+      (click)="incrementSig()"
+      (keydown)="incrementSig()"
+      stretch
+    ></app-button>
+    <app-button
+      #incSigBtn
+      label="Increment sig"
+      type="primary-s"
+      stretch
+    ></app-button>
+  </app-grid>
+</div>

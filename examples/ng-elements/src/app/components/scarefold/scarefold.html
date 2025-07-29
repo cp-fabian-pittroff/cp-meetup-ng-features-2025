@@ -1,0 +1,7 @@
+<div class='flex flex-col h-screen w-screen bg-gray-100'>
+  <ng-content select="[slot=header]"></ng-content>
+  <div class='flex-1 max-w-7xl mx-auto w-full'>
+    <ng-content select="[slot=content]"></ng-content>
+  </div>
+  <ng-content select="[slot=footer]"></ng-content>
+</div>

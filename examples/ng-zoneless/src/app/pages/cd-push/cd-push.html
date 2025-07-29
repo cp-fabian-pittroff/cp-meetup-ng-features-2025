@@ -1,0 +1,55 @@
+<div
+  class="padding flex flex-column gap"
+  [style.background]="changeBackground()"
+>
+  <app-text type="h1">Parent Component Push</app-text>
+
+  <app-text type="ps">Render Counter: {{ renderCounter() }}</app-text>
+
+  <app-grid mq1="3-3-(6)/*">
+    <app-button
+      label="Increment plain (click)"
+      type="primary-s"
+      (click)="counter.increment()"
+      (keydown)="counter.increment()"
+      stretch
+    ></app-button>
+    <app-button
+      #increment
+      label="Increment plain"
+      type="primary-s"
+      stretch
+    ></app-button>
+    <app-button
+      label="Increment obs (click)"
+      type="primary-s"
+      (click)="counter.incrementObs()"
+      (keydown)="counter.incrementObs()"
+      stretch
+    ></app-button>
+    <app-button
+      #incrementObs
+      label="Increment obs"
+      type="primary-s"
+      stretch
+    ></app-button>
+    <app-button
+      label="Increment signal (click)"
+      type="primary-s"
+      (click)="counter.incrementSig()"
+      (keydown)="counter.incrementSig()"
+      stretch
+    ></app-button>
+    <app-button
+      #incrementSig
+      label="Increment signal"
+      type="primary-s"
+      stretch
+    ></app-button>
+  </app-grid>
+
+  <div class="padding flex gap">
+    <app-child label="First"></app-child>
+    <app-child label="Second"></app-child>
+  </div>
+</div>

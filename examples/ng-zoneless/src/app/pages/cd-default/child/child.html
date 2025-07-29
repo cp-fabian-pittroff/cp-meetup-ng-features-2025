@@ -1,0 +1,9 @@
+<div class="padding flex flex-column" [style.background]="changeBackground()">
+  <app-text type="h1">{{ label() }}</app-text>
+
+  <app-text type="ps">Render Counter: {{ renderCounter() }}</app-text>
+
+  <div class="padding">
+    <app-grandchild></app-grandchild>
+  </div>
+</div>
